@@ -12,10 +12,11 @@ services:
       WX_SECRET: "${WX_SECRET:-}"
     volumes:
       - beadlab-pb-data:/pb/pb_data
-    # 仅绑服务器本机回环：Admin 面板（/_/ 在子路径下会丢前缀）通过 SSH 隧道访问，不公开到互联网
-    #   ssh -L 8090:127.0.0.1:8090 root@<server>  然后浏览器开 http://localhost:8090/_/
+    # 仅绑服务器本机回环（用 18090，避开共享服务器上已被占用的 8090）。
+    # Admin 面板（/_/ 在 /pb 子路径下会丢前缀）通过 SSH 隧道访问，不公开到互联网：
+    #   ssh -L 18090:127.0.0.1:18090 root@<server>  然后浏览器开 http://localhost:18090/_/
     ports:
-      - "127.0.0.1:8090:8090"
+      - "127.0.0.1:18090:8090"
     networks: [internal]
 
   frontend:
