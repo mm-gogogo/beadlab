@@ -12,12 +12,12 @@ services:
       WX_SECRET: "${WX_SECRET:-}"
     volumes:
       - beadlab-pb-data:/pb/pb_data
-    # 仅绑服务器本机回环（用 18090，避开共享服务器上已被占用的 8090）。
-    # Admin 面板（/_/ 在 /pb 子路径下会丢前缀）通过 SSH 隧道访问，不公开到互联网：
-    #   ssh -L 18090:127.0.0.1:18090 root@<server>  然后浏览器开 http://localhost:18090/_/
+    # 本机回环端口（备用：SSH 隧道访问后台 ssh -L 18090:127.0.0.1:18090 ...）
     ports:
       - "127.0.0.1:18090:8090"
-    networks: [internal]
+    # 同时加入 hahanet(manyan_default)：让 Cloudflare 隧道可经容器名直达，
+    # 后台对外走专用子域 beadlab-admin.hahaha.chat（admin SPA 需根路径，故不能走 /pb 子路径）
+    networks: [internal, hahanet]
 
   frontend:
     build:
