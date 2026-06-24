@@ -1,0 +1,64 @@
+{
+  "kind": "collectionType",
+  "collectionName": "materials",
+  "info": {
+    "singularName": "material",
+    "pluralName": "materials",
+    "displayName": "素材 Material",
+    "description": "珠子/隔片/配饰素材库，前端按颜色+质感程序化渲染，也可上传实拍图"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "price": { "type": "decimal", "required": true, "min": 0 },
+    "diameterMm": { "type": "decimal", "required": true, "min": 1 },
+    "shape": {
+      "type": "enumeration",
+      "enum": ["round", "square", "barrel", "rondelle", "drop", "charm"],
+      "default": "round",
+      "required": true
+    },
+    "colorA": { "type": "string", "default": "#e8e4da" },
+    "colorB": { "type": "string", "default": "#8d857a" },
+    "finish": {
+      "type": "enumeration",
+      "enum": ["glossy", "matte", "metal", "clear"],
+      "default": "glossy"
+    },
+    "stock": { "type": "integer", "default": 999, "min": 0 },
+    "active": { "type": "boolean", "default": true },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::material-category.material-category",
+      "inversedBy": "materials"
+    },
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "imageUrl": {
+      "type": "string"
+    },
+    "meaning": {
+      "type": "text",
+      "description": "寓意/功效描述，工坊点击素材时展示"
+    },
+    "benefit": {
+      "type": "string",
+      "description": "一句话主功效，如 招正财 / 助睡眠"
+    },
+    "tags": {
+      "type": "json",
+      "description": "寓意标签数组，如 [\"招财\",\"辟邪\"]"
+    },
+    "hot": {
+      "type": "boolean",
+      "default": false,
+      "description": "热销标记，前端显示热销角标"
+    }
+  }
+}

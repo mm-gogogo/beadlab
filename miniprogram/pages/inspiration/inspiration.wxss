@@ -1,0 +1,66 @@
+.insp-intro {
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--ink-soft);
+  margin: -8rpx 0 24rpx;
+}
+.insp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+}
+.insp-card {
+  background: var(--card);
+  border: 1rpx solid var(--line);
+  border-radius: 28rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 28rpx rgba(80, 65, 40, 0.06);
+}
+.insp-ring {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(160deg, #f7f3ec, #efe9dc);
+  padding: 20rpx 0;
+}
+.insp-canvas {
+  display: block;
+}
+.insp-tag {
+  position: absolute;
+  top: 20rpx;
+  left: 20rpx;
+  background: rgba(68, 88, 74, 0.92);
+  color: var(--accent-ink);
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+  padding: 6rpx 20rpx;
+  border-radius: 999rpx;
+}
+.insp-body {
+  padding: 20rpx 28rpx 28rpx;
+}
+.insp-name {
+  font-size: 32rpx;
+  letter-spacing: 4rpx;
+  font-weight: 600;
+}
+.insp-story {
+  font-size: 24rpx;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  margin: 10rpx 0 20rpx;
+}
+.insp-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.insp-price {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+.insp-actions {
+  display: flex;
+  gap: 14rpx;
+}

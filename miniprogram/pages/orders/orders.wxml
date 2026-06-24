@@ -1,0 +1,26 @@
+<view class="page-pad">
+  <view class="page-title">ORDERS · 我的订单</view>
+
+  <view wx:if="{{error}}" class="empty">订单加载失败，请确认后台已启动</view>
+  <view wx:elif="{{!orders}}" class="loading">加载中 ···</view>
+
+  <view wx:elif="{{orders.length === 0}}" class="empty-state">
+    <view class="empty-title">还没有订单</view>
+    <view class="empty-desc">挑一条心仪的方案，下单定制专属手链</view>
+    <view class="empty-actions">
+      <view class="btn primary sm" bindtap="goInspiration">逛灵感</view>
+      <view class="btn ghost sm" bindtap="goWorkshop">去工坊</view>
+    </view>
+  </view>
+
+  <view wx:else>
+    <view wx:for="{{orders}}" wx:key="documentId" class="order-card">
+      <view class="o-head">
+        <text class="o-title">{{item.designName}} · {{item.productTypeName}}</text>
+        <text class="status-tag">{{item.statusText}}</text>
+      </view>
+      <view class="o-meta">手围 {{item.wristCm}} cm · 共 {{item.count}} 颗 · ¥ {{item.totalPrice}}</view>
+      <view class="o-meta">{{item.time}} · 联系：{{item.contact}}<block wx:if="{{item.note}}"> · 备注：{{item.note}}</block></view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,24 @@
+{
+  "kind": "collectionType",
+  "collectionName": "material_categories",
+  "info": {
+    "singularName": "material-category",
+    "pluralName": "material-categories",
+    "displayName": "素材分类 MaterialCategory",
+    "description": "主珠 / 隔片 / 异形珠 / 配饰 等"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "slug": { "type": "string", "required": true, "unique": true },
+    "sort": { "type": "integer", "default": 0 },
+    "materials": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::material.material",
+      "mappedBy": "category"
+    }
+  }
+}

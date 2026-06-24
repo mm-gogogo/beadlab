@@ -1,0 +1,34 @@
+<view class="page-pad">
+  <view class="page-title">MY DESIGNS · 我的方案</view>
+
+  <view wx:if="{{error}}" class="empty">方案加载失败，请确认后台已启动</view>
+  <view wx:elif="{{!designs}}" class="loading">加载中 ···</view>
+
+  <view wx:elif="{{designs.length === 0}}" class="empty-state">
+    <view class="empty-title">还没有方案</view>
+    <view class="empty-desc">去工坊亲手串一条，或从灵感广场挑个改款</view>
+    <view class="empty-actions">
+      <view class="btn primary sm" bindtap="goWorkshop">去工坊</view>
+      <view class="btn ghost sm" bindtap="goInspiration">逛灵感</view>
+    </view>
+  </view>
+
+  <view wx:else class="design-grid">
+    <view
+      wx:for="{{designs}}"
+      wx:key="documentId"
+      class="design-card"
+      data-id="{{item.documentId}}"
+      bindtap="goDetail"
+    >
+      <canvas
+        type="2d"
+        id="d{{index}}"
+        class="design-canvas"
+        style="width:{{canvasSize}}px;height:{{canvasSize}}px"
+      ></canvas>
+      <view class="d-name">{{item.name}}</view>
+      <view class="d-meta">{{item.productTypeName}} · ¥{{item.totalPrice}}</view>
+    </view>
+  </view>
+</view>

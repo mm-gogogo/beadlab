@@ -1,0 +1,50 @@
+.order-card {
+  background: var(--card);
+  border: 1rpx solid var(--line);
+  border-radius: 24rpx;
+  padding: 24rpx 28rpx;
+  margin-bottom: 20rpx;
+}
+.o-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.o-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+.status-tag {
+  font-size: 20rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  background: rgba(68, 88, 74, 0.12);
+  color: var(--accent);
+}
+.o-meta {
+  font-size: 22rpx;
+  color: var(--ink-soft);
+  margin-top: 8rpx;
+  line-height: 1.6;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 110rpx 40rpx;
+}
+.empty-title {
+  font-size: 32rpx;
+  letter-spacing: 4rpx;
+}
+.empty-desc {
+  font-size: 25rpx;
+  color: var(--ink-soft);
+  margin-top: 14rpx;
+}
+.empty-actions {
+  display: flex;
+  gap: 18rpx;
+  justify-content: center;
+  margin-top: 32rpx;
+}

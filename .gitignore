@@ -1,0 +1,43 @@
+# 依赖
+node_modules/
+**/node_modules/
+
+# 构建产物
+frontend/.next/
+frontend/out/
+frontend/tsconfig.tsbuildinfo
+backend/dist/
+backend/build/
+backend/.cache/
+backend/.strapi/
+
+# 环境变量与密钥
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+
+# PocketBase 运行时（二进制按平台下载，数据用 volume 持久化）
+pocketbase/pocketbase
+pocketbase/pb_data/
+pocketbase/*.zip
+
+# 旧 Strapi 运行数据
+backend/.tmp/
+backend/.env
+
+# 小程序开发者工具
+miniprogram/project.private.config.json
+
+# Taro 跨端版构建产物
+taro/dist/
+taro/.swc/
+taro/.temp/
+
+# 系统/编辑器
+.DS_Store
+*.log
+.playwright-mcp/
+.idea/
+.vscode/

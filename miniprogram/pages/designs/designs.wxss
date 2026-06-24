@@ -1,0 +1,49 @@
+.design-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24rpx;
+}
+.design-card {
+  width: calc((100% - 24rpx) / 2);
+  background: var(--card);
+  border: 1rpx solid var(--line);
+  border-radius: 28rpx;
+  padding: 20rpx;
+  text-align: center;
+}
+.design-canvas {
+  display: block;
+  margin: 0 auto;
+}
+.d-name {
+  font-size: 26rpx;
+  letter-spacing: 2rpx;
+  margin-top: 12rpx;
+}
+.d-meta {
+  font-size: 22rpx;
+  color: var(--ink-soft);
+  margin-top: 4rpx;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 110rpx 40rpx;
+}
+.empty-title {
+  font-size: 32rpx;
+  letter-spacing: 4rpx;
+  color: var(--ink);
+}
+.empty-desc {
+  font-size: 25rpx;
+  color: var(--ink-soft);
+  margin-top: 14rpx;
+  line-height: 1.7;
+}
+.empty-actions {
+  display: flex;
+  gap: 18rpx;
+  justify-content: center;
+  margin-top: 32rpx;
+}

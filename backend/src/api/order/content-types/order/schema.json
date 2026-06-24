@@ -1,0 +1,27 @@
+{
+  "kind": "collectionType",
+  "collectionName": "orders",
+  "info": {
+    "singularName": "order",
+    "pluralName": "orders",
+    "displayName": "订单 Order",
+    "description": "按设计方案生成的定制订单"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "designName": { "type": "string", "required": true },
+    "beads": { "type": "json", "required": true },
+    "wristCm": { "type": "decimal", "required": true },
+    "totalPrice": { "type": "decimal", "required": true },
+    "contact": { "type": "string", "required": true },
+    "note": { "type": "text" },
+    "orderStatus": {
+      "type": "enumeration",
+      "enum": ["pending", "confirmed", "shipped", "done", "cancelled"],
+      "default": "pending"
+    },
+    "productTypeName": { "type": "string" }
+  }
+}

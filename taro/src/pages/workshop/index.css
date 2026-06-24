@@ -1,0 +1,419 @@
+.workshop {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 20rpx;
+}
+
+/* 类型 tab */
+.type-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  padding: 12rpx 24rpx 0;
+}
+.type-tab {
+  font-size: 24rpx;
+  letter-spacing: 2rpx;
+  padding: 10rpx 28rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid var(--line);
+  color: var(--ink-soft);
+}
+.type-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* 手围 */
+.fitline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  font-size: 24rpx;
+  color: var(--ink-soft);
+  padding: 16rpx 24rpx 2rpx;
+}
+.wrist-pick {
+  color: var(--ink);
+  font-weight: 600;
+}
+.wrist-help {
+  color: var(--accent);
+  text-decoration: underline;
+  font-size: 22rpx;
+}
+.fit-ok {
+  color: var(--accent);
+  font-weight: 600;
+}
+.fit-warn {
+  color: var(--danger);
+}
+
+.empty-hint {
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--ink-soft);
+  padding: 6rpx 24rpx;
+}
+
+/* 珠盘 */
+.plate-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.plate-canvas {
+  display: block;
+}
+.bead-toolbar {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18rpx;
+  display: flex;
+  gap: 10rpx;
+  background: rgba(47, 58, 51, 0.92);
+  border-radius: 999rpx;
+  padding: 12rpx 18rpx;
+  box-shadow: 0 8rpx 24rpx rgba(40, 32, 20, 0.25);
+  z-index: 10;
+}
+.bead-toolbar text {
+  color: #f2efe7;
+  font-size: 24rpx;
+  letter-spacing: 1rpx;
+  padding: 4rpx 10rpx;
+}
+
+/* 行布局 */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  padding: 8rpx 24rpx;
+}
+.gen-row {
+  padding-top: 4rpx;
+}
+.action-row {
+  flex-wrap: wrap;
+}
+.price-pill {
+  font-size: 26rpx;
+  color: var(--ink);
+}
+.price-num {
+  font-size: 36rpx;
+  font-weight: 600;
+}
+.labor {
+  font-size: 20rpx;
+  color: var(--ink-soft);
+}
+
+.budget-anchor {
+  position: relative;
+}
+.budget-pop {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 16rpx);
+  width: 440rpx;
+  max-width: 86vw;
+  background: var(--card);
+  border: 1rpx solid var(--line);
+  border-radius: 24rpx;
+  box-shadow: 0 20rpx 60rpx rgba(60, 48, 30, 0.18);
+  padding: 24rpx;
+  z-index: 20;
+}
+.budget-chips {
+  display: flex;
+  gap: 12rpx;
+  margin: 16rpx 0;
+}
+.budget-chips view {
+  flex: 1;
+  text-align: center;
+  border: 1rpx solid var(--line);
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  padding: 8rpx 0;
+  color: var(--ink-soft);
+}
+.btn.block {
+  width: 100%;
+}
+
+/* 素材抽屉：钉在底部（与 Web 版一致） */
+.drawer {
+  margin-top: auto;
+  background: var(--card);
+  border-top: 1rpx solid var(--line);
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 16rpx 0 20rpx;
+  box-shadow: 0 -6rpx 24rpx rgba(80, 65, 40, 0.06);
+}
+.cat-tabs {
+  display: flex;
+  gap: 8rpx;
+  padding: 0 24rpx 12rpx;
+}
+.cat-tab {
+  font-size: 26rpx;
+  letter-spacing: 2rpx;
+  color: var(--ink-soft);
+  padding: 8rpx 16rpx;
+  border-bottom: 4rpx solid transparent;
+}
+.cat-tab.active {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+.mat-row {
+  white-space: nowrap;
+  display: flex;
+  gap: 18rpx;
+  padding: 6rpx 24rpx 8rpx;
+}
+.mat-empty {
+  font-size: 22rpx;
+  color: var(--ink-soft);
+  padding: 16rpx;
+}
+.mat-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: 150rpx;
+  background: var(--bg-soft);
+  border: 1rpx solid var(--line);
+  border-radius: 20rpx;
+  padding: 16rpx 10rpx 12rpx;
+  text-align: center;
+}
+.m-price {
+  position: absolute;
+  top: -10rpx;
+  left: -6rpx;
+  background: var(--tag);
+  color: #f3eee2;
+  font-size: 18rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 999rpx;
+}
+.m-hot {
+  position: absolute;
+  top: -10rpx;
+  right: -6rpx;
+  background: linear-gradient(135deg, #c8553d, #a4503e);
+  color: #fff;
+  font-size: 16rpx;
+  padding: 2rpx 10rpx;
+  border-radius: 999rpx;
+}
+.m-info {
+  position: absolute;
+  bottom: 10rpx;
+  right: 10rpx;
+  width: 30rpx;
+  height: 30rpx;
+  border-radius: 50%;
+  border: 1rpx solid var(--line);
+  background: var(--card);
+  color: var(--ink-soft);
+  font-size: 18rpx;
+  font-style: italic;
+  line-height: 28rpx;
+  text-align: center;
+}
+.m-img,
+.m-dot {
+  width: 88rpx;
+  height: 88rpx;
+  margin: 0 auto;
+  display: block;
+}
+.m-dot {
+  border-radius: 50%;
+}
+.m-name {
+  display: block;
+  font-size: 22rpx;
+  margin-top: 8rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.m-sub {
+  display: block;
+  font-size: 18rpx;
+  color: var(--ink-soft);
+  margin-top: 2rpx;
+}
+
+/* 寓意卡 */
+.info-sheet {
+  text-align: center;
+}
+.info-hero {
+  display: flex;
+  justify-content: center;
+  padding: 8rpx 0;
+}
+.info-img,
+.info-dot {
+  width: 180rpx;
+  height: 180rpx;
+}
+.info-dot {
+  border-radius: 50%;
+}
+.benefit-badge {
+  display: inline-block;
+  margin: 18rpx auto 0;
+  background: linear-gradient(135deg, #efe2c0, #e2c98c);
+  color: #6b4f1d;
+  font-size: 26rpx;
+  letter-spacing: 3rpx;
+  padding: 10rpx 32rpx;
+  border-radius: 999rpx;
+}
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  justify-content: center;
+  margin: 20rpx 0 4rpx;
+}
+.meaning-tag {
+  font-size: 22rpx;
+  padding: 6rpx 20rpx;
+  border-radius: 999rpx;
+  background: rgba(68, 88, 74, 0.1);
+  color: var(--accent);
+}
+.meaning-text {
+  font-size: 26rpx;
+  line-height: 1.9;
+  color: var(--ink);
+  margin: 20rpx 8rpx 4rpx;
+  text-align: justify;
+}
+
+/* 手围引导 */
+.guide-step {
+  font-size: 25rpx;
+  line-height: 1.8;
+  padding: 12rpx 0;
+  border-bottom: 1rpx dashed var(--line);
+}
+.guide-step .b {
+  color: var(--accent);
+}
+.size-table {
+  margin: 12rpx 0;
+}
+.st-head,
+.st-row {
+  display: flex;
+}
+.st-head text,
+.st-row text {
+  flex: 1;
+  text-align: center;
+  font-size: 22rpx;
+  padding: 12rpx 4rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+.st-head text {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.guide-tip {
+  font-size: 22rpx;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  background: var(--bg-soft);
+  border-radius: 16rpx;
+  padding: 18rpx 20rpx;
+  margin: 16rpx 0 4rpx;
+}
+
+/* 生成方案卡 */
+.sheet-shift {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  transition: transform 0.25s ease;
+}
+.sheet-canvas {
+  display: block;
+  margin: 8rpx auto 0;
+}
+.palette {
+  display: flex;
+  gap: 10rpx;
+  justify-content: center;
+  margin: 16rpx 0;
+}
+.pal-dot {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  border: 1rpx solid rgba(0, 0, 0, 0.12);
+}
+.struct {
+  border-top: 1rpx solid var(--line);
+  margin-top: 8rpx;
+}
+.struct-head {
+  font-size: 18rpx;
+  letter-spacing: 4rpx;
+  color: var(--ink-soft);
+  padding: 16rpx 0 6rpx;
+}
+.struct-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 12rpx 0;
+  border-bottom: 1rpx dashed var(--line);
+  font-size: 24rpx;
+}
+.s-img,
+.s-dot {
+  width: 48rpx;
+  height: 48rpx;
+  flex: 0 0 auto;
+}
+.s-dot {
+  border-radius: 50%;
+}
+.s-name {
+  flex: 1;
+}
+.s-name.soft {
+  color: var(--ink-soft);
+}
+.s-meta {
+  color: var(--ink-soft);
+  font-size: 22rpx;
+}
+.total-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0 0;
+  font-size: 26rpx;
+}
+.total-num {
+  font-size: 34rpx;
+  font-weight: 600;
+}

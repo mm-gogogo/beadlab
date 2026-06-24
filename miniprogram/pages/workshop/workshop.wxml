@@ -1,0 +1,193 @@
+<view wx:if="{{loading}}" class="loading">素材准备中 ···</view>
+<view wx:elif="{{error}}" class="empty">{{error}}</view>
+
+<view wx:else class="workshop" style="min-height:{{pageMinHeight}}px">
+  <view class="brand">BEAD LAB · 串物研究所</view>
+
+  <!-- 类型 tab -->
+  <view class="type-tabs">
+    <view
+      wx:for="{{types}}"
+      wx:key="slug"
+      class="type-tab {{item.slug === typeSlug ? 'active' : ''}}"
+      data-slug="{{item.slug}}"
+      bindtap="onSelectType"
+    >{{item.name}}</view>
+  </view>
+
+  <!-- 手围 -->
+  <view class="fitline">
+    <text>WRIST · 手围</text>
+    <picker mode="selector" range="{{wristOptions}}" value="{{wristIndex}}" bindchange="onWristChange">
+      <text class="wrist-pick">{{wristOptions[wristIndex]}} ▾</text>
+    </picker>
+    <text class="wrist-help" bindtap="openWristGuide">如何测量?</text>
+    <text wx:if="{{fitText}}" class="{{fitClass}}"> · {{fitText}}</text>
+  </view>
+
+  <!-- 空态提示 -->
+  <view wx:if="{{beadCount === 0}}" class="empty-hint">点下方素材开始 · 或试试 ✨ 随心一串 / 按预算配</view>
+
+  <!-- 珠盘 -->
+  <view class="plate-wrap">
+    <canvas
+      type="2d"
+      id="plate"
+      class="plate-canvas"
+      style="width:{{canvasSize}}px;height:{{canvasSize}}px"
+      bindtouchstart="onCanvasTouchStart"
+      bindtouchmove="onCanvasTouchMove"
+      bindtouchend="onCanvasTouchEnd"
+      disable-scroll="{{true}}"
+    ></canvas>
+
+    <view wx:if="{{selected >= 0}}" class="bead-toolbar" catchtap="noop">
+      <text data-dir="-1" bindtap="moveSelected">← 前移</text>
+      <text bindtap="duplicateSelected">+1 同款</text>
+      <text bindtap="removeSelected">移除</text>
+      <text data-dir="1" bindtap="moveSelected">后移 →</text>
+    </view>
+  </view>
+
+  <!-- 智能搭配 -->
+  <view class="row gen-row">
+    <view class="btn magic" bindtap="handleRandom">✨ 随心一串</view>
+    <view class="budget-anchor">
+      <view class="btn" bindtap="toggleBudget">按预算配</view>
+      <view wx:if="{{budgetOpen}}" class="budget-pop" catchtap="noop">
+        <input
+          class="field"
+          type="number"
+          placeholder="输入预算（元）"
+          value="{{budgetVal}}"
+          bindinput="onBudgetInput"
+        />
+        <view class="budget-chips">
+          <view data-v="108" bindtap="setBudgetChip">¥108</view>
+          <view data-v="168" bindtap="setBudgetChip">¥168</view>
+          <view data-v="268" bindtap="setBudgetChip">¥268</view>
+          <view data-v="388" bindtap="setBudgetChip">¥388</view>
+        </view>
+        <view class="btn primary block" bindtap="doBudget">生成搭配</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 价格 + 操作 -->
+  <view class="row action-row">
+    <view class="price-pill">¥ <text class="price-num">{{displayTotal}}</text>
+      <text wx:if="{{laborCost > 0 && beadCount > 0}}" class="labor"> (含工费 {{laborCost}})</text>
+    </view>
+    <view class="btn ghost sm {{canHistory ? '' : 'disabled'}}" bindtap="undo">↩ 撤销</view>
+    <view class="btn ghost sm {{beadCount ? '' : 'disabled'}}" bindtap="clearAll">清空</view>
+    <view class="btn primary {{canGenerate ? 'breathe' : 'disabled'}}" bindtap="openSheet">生成方案</view>
+  </view>
+
+  <!-- 素材库抽屉 -->
+  <view class="drawer">
+    <view class="cat-tabs">
+      <view
+        wx:for="{{cats}}"
+        wx:key="slug"
+        class="cat-tab {{item.slug === catSlug ? 'active' : ''}}"
+        data-slug="{{item.slug}}"
+        bindtap="onSelectCat"
+      >{{item.name}}</view>
+    </view>
+    <scroll-view scroll-x show-scrollbar="{{false}}" enhanced class="mat-row" enable-flex>
+      <view wx:if="{{shownMaterials.length === 0}}" class="mat-empty">该分类暂无素材</view>
+      <view
+        wx:for="{{shownMaterials}}"
+        wx:key="documentId"
+        class="mat-card"
+        data-m="{{item}}"
+        bindtap="onTapMaterial"
+      >
+        <text class="m-price">¥{{item.price}}</text>
+        <text wx:if="{{item.hot}}" class="m-hot">热销</text>
+        <view class="m-info" data-m="{{item}}" catchtap="onTapInfo">i</view>
+        <image wx:if="{{item.imageUrl}}" class="m-img" src="{{item.imageUrl}}" mode="aspectFit"></image>
+        <view wx:else class="m-dot" style="background:radial-gradient(circle at 35% 30%, {{item.colorA}}, {{item.colorB}})"></view>
+        <text class="m-name">{{item.name}}</text>
+        <text class="m-sub">{{item.benefit || item.diameterMm + 'mm'}}</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>
+
+<!-- 素材寓意卡 -->
+<view wx:if="{{infoMat}}" class="modal-mask" bindtap="closeInfo">
+  <view class="sheet info-sheet" catchtap="noop">
+    <view class="info-hero">
+      <image wx:if="{{infoMat.imageUrl}}" class="info-img" src="{{infoMat.imageUrl}}" mode="aspectFit"></image>
+      <view wx:else class="info-dot" style="background:radial-gradient(circle at 35% 30%, {{infoMat.colorA}}, {{infoMat.colorB}})"></view>
+    </view>
+    <view class="sheet-h2">{{infoMat.name}}</view>
+    <view class="sheet-sub">{{infoMat.diameterMm}}mm · {{infoMat.category.name}} · ¥{{infoMat.price}}</view>
+    <view wx:if="{{infoMat.benefit}}" class="benefit-badge">{{infoMat.benefit}}</view>
+    <view wx:if="{{infoMat.tags}}" class="tag-row">
+      <text wx:for="{{infoMat.tags}}" wx:key="*this" class="meaning-tag">{{item}}</text>
+    </view>
+    <view wx:if="{{infoMat.meaning}}" class="meaning-text">{{infoMat.meaning}}</view>
+    <view class="sheet-actions">
+      <view class="btn ghost" bindtap="closeInfo">关闭</view>
+      <view class="btn primary" bindtap="addFromInfo">加入设计</view>
+    </view>
+  </view>
+</view>
+
+<!-- 手围引导 -->
+<view wx:if="{{wristGuideOpen}}" class="modal-mask" bindtap="closeWristGuide">
+  <view class="sheet" catchtap="noop">
+    <view class="sheet-h2">如 何 测 量 手 围</view>
+    <view class="sheet-sub">WRIST SIZE GUIDE</view>
+    <view class="guide-step"><text class="b">软尺法</text>：贴皮肤绕手腕骨头下方最细处一圈，读数即手围。</view>
+    <view class="guide-step"><text class="b">纸条法</text>：纸条绕一圈做记号，摊平用直尺量记号间长度。</view>
+    <view class="size-table">
+      <view class="st-head">
+        <text>手围(cm)</text><text>建议周长</text><text>适合</text>
+      </view>
+      <view wx:for="{{sizeRows}}" wx:key="index" class="st-row">
+        <text>{{item[0]}}</text><text>{{item[1]}} cm</text><text>{{item[2]}}</text>
+      </view>
+    </view>
+    <view class="guide-tip">💡 水晶弹力线建议比手围多留约 1cm 松量（系统已自动计算）；编绳可调节，链条带延长链。</view>
+    <view class="sheet-actions">
+      <view class="btn primary block" bindtap="closeWristGuide">知道了</view>
+    </view>
+  </view>
+</view>
+
+<!-- 生成方案卡 -->
+<view wx:if="{{sheetOpen}}" class="modal-mask" bindtap="closeSheet">
+  <view class="sheet-shift" style="transform:translateY(-{{sheetShift}}px)" catchtap="noop">
+  <view class="sheet">
+    <view class="sheet-h2">设 计 方 案</view>
+    <view class="sheet-sub">DESIGN SHEET · {{sheet.typeName}} · 适配 {{sheet.fitText}}</view>
+    <canvas type="2d" id="sheetPlate" class="sheet-canvas" style="width:{{sheetCanvasSize}}px;height:{{sheetCanvasSize}}px"></canvas>
+    <view class="palette">
+      <view wx:for="{{sheet.palette}}" wx:key="*this" class="pal-dot" style="background:{{item}}"></view>
+    </view>
+    <view class="struct">
+      <view class="struct-head">STRUCTURE · 组成材料</view>
+      <view wx:for="{{sheet.grouped}}" wx:key="name" class="struct-row">
+        <image wx:if="{{item.imageUrl}}" class="s-img" src="{{item.imageUrl}}" mode="aspectFit"></image>
+        <view wx:else class="s-dot" style="background:radial-gradient(circle at 35% 30%, {{item.colorA}}, {{item.colorB}})"></view>
+        <text class="s-name">{{item.name}}</text>
+        <text class="s-meta">{{item.diameterMm}}mm ×{{item.count}}</text>
+        <text class="s-meta">¥{{item.sub}}</text>
+      </view>
+      <view wx:if="{{sheet.laborCost > 0}}" class="struct-row">
+        <text class="s-name soft">制作工费（{{sheet.typeName}}）</text>
+        <text class="s-meta">¥{{sheet.laborCost}}</text>
+      </view>
+    </view>
+    <view class="total-line"><text>合计</text><text class="total-num">¥ {{sheet.total}}</text></view>
+    <input class="field" placeholder="给这条手链起个名字" value="{{sheet.name}}" maxlength="12" bindinput="onSheetName" bindfocus="onSheetFocus" bindblur="onSheetBlur" adjust-position="{{false}}" />
+    <view class="sheet-actions">
+      <view class="btn ghost" bindtap="closeSheet">返回修改</view>
+      <view class="btn primary" bindtap="saveDesign">保存方案</view>
+    </view>
+  </view>
+  </view>
+</view>

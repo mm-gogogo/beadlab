@@ -1,0 +1,72 @@
+<view wx:if="{{error}}" class="empty">方案不存在或后台未启动</view>
+<view wx:elif="{{!design}}" class="loading">加载中 ···</view>
+
+<view wx:else class="detail-wrap">
+  <view class="detail-plate">
+    <canvas
+      type="2d"
+      id="detailPlate"
+      class="detail-canvas"
+      style="width:{{canvasSize}}px;height:{{canvasSize}}px"
+    ></canvas>
+  </view>
+
+  <view class="detail-title">{{design.name}}</view>
+  <view class="detail-sub">DESIGN DETAIL · {{design.productTypeName}} · ¥ {{total}}</view>
+
+  <view class="wrist-slider">
+    <picker mode="selector" range="{{wristRange}}" value="{{wristIndex}}" bindchange="onWristChange">
+      <view class="wrist-row">
+        <text>定制手围</text>
+        <text class="wrist-val">{{wristRange[wristIndex]}} ▾</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="struct">
+    <view class="struct-head">STRUCTURE · 组成材料</view>
+    <view wx:for="{{grouped}}" wx:key="name" class="struct-row">
+      <image wx:if="{{item.imageUrl}}" class="s-img" src="{{item.imageUrl}}" mode="aspectFit"></image>
+      <view wx:else class="s-dot" style="background:radial-gradient(circle at 35% 30%, {{item.colorA}}, {{item.colorB}})"></view>
+      <text class="s-name">{{item.name}}</text>
+      <text class="s-meta">{{item.diameterMm}}mm ×{{item.count}}</text>
+      <text class="s-meta">¥{{item.sub}}</text>
+    </view>
+    <view wx:if="{{design.laborCost > 0}}" class="struct-row">
+      <text class="s-name soft">制作工费</text>
+      <text class="s-meta">¥{{design.laborCost}}</text>
+    </view>
+  </view>
+
+  <view class="total-line"><text>合计</text><text class="total-num">¥ {{total}}</text></view>
+
+  <view wx:if="{{!ordering}}" class="sheet-actions">
+    <view class="btn ghost" bindtap="openShare">分享卡片</view>
+    <view class="btn primary" bindtap="startOrder">按此方案下单</view>
+  </view>
+
+  <view wx:else class="order-form">
+    <input class="field" placeholder="联系方式（手机 / 微信）" value="{{contact}}" bindinput="onContact" maxlength="40" />
+    <textarea class="field" placeholder="备注（可选）" value="{{note}}" bindinput="onNote" maxlength="200" />
+    <view class="sheet-actions">
+      <view class="btn ghost" bindtap="cancelOrder">取消</view>
+      <view class="btn primary" bindtap="submitOrder">提交订单</view>
+    </view>
+  </view>
+</view>
+
+<!-- 分享卡弹层 -->
+<view wx:if="{{shareOpen}}" class="modal-mask" bindtap="closeShare">
+  <view class="share-wrap" catchtap="noop">
+    <canvas
+      type="2d"
+      id="shareCanvas"
+      class="share-canvas"
+      style="width:{{shareW}}px;height:{{shareH}}px"
+    ></canvas>
+    <view class="share-actions">
+      <view class="btn ghost sm" bindtap="closeShare">关闭</view>
+      <view class="btn primary sm" bindtap="saveShareImage">保存 / 转发</view>
+    </view>
+  </view>
+</view>

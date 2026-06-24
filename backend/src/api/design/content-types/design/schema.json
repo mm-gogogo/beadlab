@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "designs",
+  "info": {
+    "singularName": "design",
+    "pluralName": "designs",
+    "displayName": "设计方案 Design",
+    "description": "用户保存的手链设计方案（含素材快照）"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "wristCm": { "type": "decimal", "required": true },
+    "beads": { "type": "json", "required": true },
+    "totalPrice": { "type": "decimal", "required": true },
+    "productTypeSlug": { "type": "string" },
+    "productTypeName": { "type": "string" },
+    "laborCost": { "type": "decimal", "default": 0 },
+    "featured": {
+      "type": "boolean",
+      "default": false,
+      "description": "标记为精选，出现在灵感广场橱窗"
+    },
+    "story": {
+      "type": "text",
+      "description": "精选方案的设计故事/文案"
+    },
+    "tag": {
+      "type": "string",
+      "description": "精选方案主题标签，如 招财进宝 / 温柔以待"
+    },
+    "sort": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

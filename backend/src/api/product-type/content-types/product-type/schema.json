@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "product_types",
+  "info": {
+    "singularName": "product-type",
+    "pluralName": "product-types",
+    "displayName": "手链类型 ProductType",
+    "description": "DIY 手链产品类型：满珠串 / 编绳 / 链条等"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "slug": { "type": "string", "required": true, "unique": true },
+    "baseStyle": {
+      "type": "enumeration",
+      "enum": ["beads", "cord", "chain"],
+      "default": "beads",
+      "required": true
+    },
+    "laborCost": { "type": "decimal", "default": 0, "min": 0 },
+    "minWristCm": { "type": "decimal", "default": 13 },
+    "maxWristCm": { "type": "decimal", "default": 20 },
+    "defaultWristCm": { "type": "decimal", "default": 16 },
+    "description": { "type": "text" },
+    "sort": { "type": "integer", "default": 0 }
+  }
+}

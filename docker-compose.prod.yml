@@ -1,0 +1,36 @@
+# 串物研究所 · BeadLab 生产部署
+# pocketbase(后端,内部) + frontend(Next,经 CF Tunnel 暴露)
+services:
+  pocketbase:
+    build: ./pocketbase
+    image: beadlab-pb:latest
+    container_name: beadlab-pb
+    restart: unless-stopped
+    # 微信小程序服务端胶水所需密钥（可选，未配置时 /api/wx/* 返回 501，不影响其它功能）
+    environment:
+      WX_APPID: "${WX_APPID:-}"
+      WX_SECRET: "${WX_SECRET:-}"
+    volumes:
+      - beadlab-pb-data:/pb/pb_data
+    networks: [internal]
+
+  frontend:
+    build:
+      context: ./frontend
+    image: beadlab-frontend:latest
+    container_name: beadlab
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PB_URL: "http://beadlab-pb:8090"
+    depends_on: [pocketbase]
+    networks: [internal, hahanet]
+
+networks:
+  internal:
+  hahanet:
+    external: true
+    name: manyan_default
+
+volumes:
+  beadlab-pb-data:

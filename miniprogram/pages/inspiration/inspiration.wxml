@@ -1,0 +1,46 @@
+<view class="page-pad">
+  <view class="page-title">INSPIRATION · 灵感广场</view>
+  <view class="insp-intro">精选搭配 · 一键套用或直接定制，懒人也能戴得高级</view>
+
+  <view wx:if="{{error}}" class="empty">灵感加载失败，请确认后台已启动</view>
+
+  <view wx:elif="{{!designs}}" class="insp-list">
+    <view wx:for="{{[0,1,2]}}" wx:key="*this" class="insp-card">
+      <view class="insp-ring">
+        <view class="sk sk-ring" style="width:{{canvasSize}}px;height:{{canvasSize}}px"></view>
+      </view>
+      <view class="insp-body">
+        <view class="sk sk-line" style="width:42%"></view>
+        <view class="sk sk-line" style="width:84%;margin-top:14rpx"></view>
+        <view class="sk sk-line" style="width:30%;margin-top:14rpx"></view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:elif="{{designs.length === 0}}" class="empty">暂无精选方案</view>
+
+  <view wx:else class="insp-list">
+    <view wx:for="{{designs}}" wx:key="documentId" class="insp-card">
+      <view class="insp-ring">
+        <canvas
+          type="2d"
+          id="c{{index}}"
+          class="insp-canvas"
+          style="width:{{canvasSize}}px;height:{{canvasSize}}px"
+        ></canvas>
+        <text wx:if="{{item.tag}}" class="insp-tag">{{item.tag}}</text>
+      </view>
+      <view class="insp-body">
+        <view class="insp-name">{{item.name}}</view>
+        <view wx:if="{{item.story}}" class="insp-story">{{item.story}}</view>
+        <view class="insp-foot">
+          <text class="insp-price">¥{{item.totalPrice}}</text>
+          <view class="insp-actions">
+            <view class="btn ghost sm" data-d="{{item}}" bindtap="applyToWorkshop">套用改款</view>
+            <view class="btn primary sm" data-id="{{item.documentId}}" bindtap="goDetail">立即定制</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
