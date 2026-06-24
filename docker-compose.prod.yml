@@ -17,6 +17,9 @@ services:
   frontend:
     build:
       context: ./frontend
+      args:
+        # Next.js rewrites 在 build 时固化，必须 build 阶段就指向 PocketBase 内部地址
+        PB_URL: "http://beadlab-pb:8090"
     image: beadlab-frontend:latest
     container_name: beadlab
     restart: unless-stopped

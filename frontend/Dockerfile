@@ -4,6 +4,9 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install
 COPY . .
+# Next.js rewrites 在 build 时固化目标地址，必须在 build 阶段就给到 PocketBase 内部地址
+ARG PB_URL=http://beadlab-pb:8090
+ENV PB_URL=$PB_URL
 RUN npm run build
 
 FROM node:22-alpine
